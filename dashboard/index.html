@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">make.fun bounty · token-radar-01</p>
+    <h1>Token Launch Radar</h1>
+    <p class="lede">One hundred and thirty pre-token protocols from the sealed DefiLlama snapshot, ranked by the implied value of a launch that has not happened yet. The board covers the whole 40-protocol watchlist and adds ninety early rows the radar exists to find.</p>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+<main class="wrap">
+  <section class="controls" aria-label="Board controls">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button type="button" id="tab-board" role="tab" aria-selected="true">Board</button>
+      <button type="button" id="tab-live" role="tab" aria-selected="false">Already trading</button>
+    </div>
+    <label class="field">Search
+      <input type="search" id="q" placeholder="Name, slug, category or chain" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="cat"><option value="all">All categories</option></select>
+    </label>
+    <label class="field">Chain
+      <select id="chain"><option value="all">All chains</option></select>
+    </label>
+    <label class="field">Sort by
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7-day change</option>
+        <option value="age">Age</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+  </section>
+  <section id="detail" class="detail" aria-live="polite"></section>
+  <p class="count" id="count"></p>
+  <section id="board" aria-label="Ranked board"></section>
+  <section id="live" aria-label="Already trading" hidden></section>
+  <footer class="method">
+    <h2>How this board is built</h2>
+    <p><strong>Model radar-1.</strong> Implied value follows only the snapshot’s own figures: base = TVL × 0.25; growth = 7-day TVL change clamped to −60%…+120%; growth multiplier = 1 + (growth ÷ 100) × 0.5; maturity = 0.6 + min(age in days, 1095) ÷ 1095 × 0.4, with unknown age counted as 365 days; implied = max(1, round(base × growth multiplier × maturity)). The same arithmetic scores every row, and the page recomputes each row’s number from the snapshot figures and checks it against the board.</p>
+    <p><strong>Selection.</strong> The watchlist is the floor: all 40 of its protocols are on the board. The ninety early rows are pre-token protocols below the $50M floor that survived a strict filter checked against live data on 3 December 2026: no token in the snapshot or live, no parent protocol, not a bridge, exchange, liquid-staking, liquid-restaking or restaked-BTC product, and a name with no version marker and no wrapped, staked or staking word. Ninety-nine parented products were cut by that filter.</p>
+    <p><strong>Honesty.</strong> Where the facts cut against a launch — a token that already trades, a chain’s built-in exchange, a 7-day move so extreme the model clamps it — the row says so in its farm plan and in its detail view. A farm plan never claims a launch the facts do not support.</p>
+    <p><strong>Source.</strong> Snapshot: DefiLlama protocols, sealed 14 November 2026. Implied value is a model, not a promise, and nothing here is investment advice. Farm plans describe positions a reader could take; they are not positions this radar holds.</p>
+    <p class="fine" id="fine"></p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
