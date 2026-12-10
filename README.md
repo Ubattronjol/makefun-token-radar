@@ -1,6 +1,10 @@
 # makefun-token-radar
 
-Token launch radar for the make.fun bounty — ranks pre-token protocols from the sealed DefiLlama snapshot by implied launch value, with a dashboard and farm plans.
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/Ubattronjol/makefun-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/Ubattronjol/makefun-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+Token launch radar for the [make.fun token-radar-01 bounty](https://make.fun/bounty/token-radar-01) — ranks pre-token protocols from the sealed DefiLlama snapshot by implied launch value, with a dashboard and farm plans.
 
 ## What it is
 
